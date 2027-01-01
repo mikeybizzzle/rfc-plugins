@@ -3,7 +3,7 @@
 A Claude plugin marketplace. Alliance leaders add this repo in Claude and get changes from `main` automatically, so `main` is live for everyone.
 
 - Skill: `plugins/canyon-clash/skills/canyon-clash-weekly`
-- Instructions: `SKILL.md`. Player names: `references/names.md`. Mail, image text and design: `scripts/make.py`.
+- Instructions: `SKILL.md`. Player names: `references/names.md`. Mail, image text and design: `scripts/make.py`. Painted header scenes: `assets/scenes/`, placed by `HEADER_ART` in `make.py`, which looks them up by header title.
 
 ## Every change
 

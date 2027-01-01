@@ -46,14 +46,8 @@ DARK = {"#f2bd2a", "#f08a1c"}  # badges that need dark text
 INK, CREAM, GOLD = "#241008", "#f3eae0", "#ffd55a"
 ic={'shield':'<path d="M24 4l17 6v13c0 11-7 18-17 21C14 41 7 34 7 23V10z"/>',
 'hex':'<path d="M24 3l18 10.500v21L24 45 6 34.500v-21z"/>',
-'gem':'<path d="M24 2l9 12-4 30H19l-4-30z"/><path d="M12 18l4 26H7L3 28zM36 18l-4 26h9l4-16z"/>',
 'people':'<circle cx="24" cy="14" r="8"/><path d="M10 44c0-12 6-18 14-18s14 6 14 18z"/><circle cx="8" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><path d="M0 42c0-9 3-13 8-14l2 4c-3 3-4 6-4 10zM48 42c0-9-3-13-8-14l-2 4c3 3 4 6 4 10z"/>',
-'clock':'<path d="M20 2h8v5h-8z"/><path fill-rule="evenodd" d="M24 8a19 19 0 1 1 0 38 19 19 0 0 1 0-38zm0 6a13 13 0 1 0 0 26 13 13 0 0 0 0-26z"/><path d="M22 17h5v10l7 5-3 4-9-7z"/>',
 'skull':'<path fill-rule="evenodd" d="M24 4c12 0 19 8 19 18 0 6-3 10-7 13v8H12v-8c-4-3-7-7-7-13C5 12 12 4 24 4zM16 19a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zm16 0a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM24 29l-3 6h6z"/>',
-'loop':'<path d="M8 22A16 16 0 0 1 36 12l4-4v14H26l5-5A10 10 0 0 0 14 22zM40 26a16 16 0 0 1-28 10l-4 4V26h14l-5 5a10 10 0 0 0 17-5z"/>',
-'swords':'<path d="M4 4h8l24 25 4-4 4 4-6 6 7 7-3 3-7-7-6 6-4-4 4-4L4 12z"/><path d="M44 4h-8L26 14l6 6 12-8zM20 21L12 29l-4-4-4 4 6 6-7 7 3 3 7-7 6 6 4-4-4-4 7-7z"/>',
-'truck':'<path d="M2 12h27v22H2zM31 18h9l6 8v8H31z"/><circle cx="12" cy="36" r="6"/><circle cx="37" cy="36" r="6"/>',
-'flag':'<path d="M8 4h5v40H8z"/><path d="M15 6h28l-7 10 7 10H15z"/>',
 'warn':'<path fill-rule="evenodd" d="M24 4l22 39H2zM21.500 18l1 13h3l1-13zM24 34a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
 'star':'<path d="M24 3l6.500 14 15 1.800-11 10.400 3 15L24 36.700 10.500 44.200l3-15-11-10.400 15-1.800z"/>',
 'cup':'<path d="M13 4h22v4h9c0 11-4 16-11 17-2 3-4 5-6 6v5h7v7H14v-7h7v-5c-2-1-4-3-6-6C8 24 4 19 4 8h9zm0 8H9c.5 4 2 7 4.500 8zm22 0h4c-.5 4-2 7-4.500 8z"/>'}
@@ -89,6 +83,46 @@ SKY = ('<svg viewBox="0 0 1080 420" width="1080" height="420" aria-hidden="true"
        + '<rect width="1080" height="420" fill="url(#fade)"/></svg>')
 
 
+def scene(n):
+    return "data:image/webp;base64," + base64.b64encode((HERE / f"assets/scenes/{n}.webp").read_bytes()).decode()
+
+
+def art(n, w, y, right=0, fade=45):
+    """A painted scene at the right of a header. w: width, y: which part shows (% from the top), fade: how far in it is solid (%).
+    The scenes are small paintings, so keep w under about 330 or they look soft."""
+    return f'<div style="position:absolute;top:0;bottom:0;right:{right}px;width:{w}px;background:url({scene(n)}) 50% {y}%/{w}px auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 {fade}%)"></div>'
+
+
+# Header title -> scenes as (name, width, y, right, fade). Change a header's title here too.
+HEADER_ART = {
+    "LEFT BASE": [("left", 250, 66)], "BOTTOM BASE": [("bottom", 230, 36)], "ENEMY HIVE": [("enemy", 235, 42)], "OUR HIVE": [("our", 240, 40)],
+    "BOSS AREA": [("boss", 330, 26)], "CORE TEAM (10)": [("route", 250, 52, 190), ("core", 240, 45)],
+    "START": [("our", 150, 42, -22, 50)], "BASES OPEN": [("left", 140, 68, -28, 55)], "BOSS SPAWNS": [("boss", 210, 30)],
+    "POST-BOSS RESET": [("hospital", 150, 48, 0, 65)], "CORE PREP": [("route", 210, 30)], "CORE FIGHT": [("tanks", 230, 48)],
+    "CORE TRANSPORT": [("truck", 170, 38, 0, 60)], "FINAL SPRINT": [("flag", 200, 42)],
+    "BOSS #2: EMERGENCY RULES": [("boss", 330, 26)], "PRIORITY ORDER": [("bottom", 185, 36, 0, 55)], "KEY RULES": [("hospital", 230, 50)],
+    # leader and player guides
+    "Left Base + Enemy Hive": [("left", 190, 67, 172, 50), ("enemy", 190, 42, 0, 25)], "Bottom Base + Our Hive": [("bottom", 180, 40, 172, 40), ("our", 190, 42, 0, 25)],
+    "Enemy Hive + Boss": [("enemy", 210, 42, 190), ("boss", 220, 28, 0, 30)], "Our Hive + Boss": [("our", 210, 42, 190), ("boss", 220, 28, 0, 30)],
+    "Left Military Base": [("left", 300, 67)], "Bottom Military Base": [("bottom", 280, 38)], "Enemy Hive": [("enemy", 290, 42)], "Our Hive": [("our", 290, 42)], "Boss Area": [("boss", 310, 27)],
+}
+
+
+def header_art(t):
+    return "".join(art(*a) for a in HEADER_ART.get(t, []))
+
+
+def sky(h, *sides):
+    """Canyon background, h pixels deep, with a painted scene in the left or right corner."""
+    def corner(n, side, y):
+        to = "right" if side == "left" else "left"
+        return f'<div style="position:absolute;top:0;{side}:0;width:440px;height:{h}px;background:url({scene(n)}) 50% {y}%/440px auto;-webkit-mask-image:linear-gradient(to {to},#000 50%,transparent),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in"></div>'
+    return SKY + "".join(corner(*s) for s in sides)
+
+
+FLAG, TOWER = ("flag", "left", 12), ("tower", "right", 22)
+
+
 def wire():
     seg = "".join(f'<path d="M{x} 15q22 -11 45 0t45 0"/><path d="M{x} 15q22 11 45 0t45 0"/><path d="M{x + 36} 3l18 24M{x + 54} 3l-18 24"/>' for x in range(0, 1080, 90))
     return f'<svg viewBox="0 0 1080 30" width="1020" height="28" aria-hidden="true" style="display:block;margin:2px 0 0" fill="none" stroke="#b9aaa0" stroke-width="3" stroke-linecap="round">{seg}</svg>'
@@ -108,11 +142,11 @@ background:radial-gradient(900px 620px at 85% 4%,rgba(190,28,20,.55),transparent
 .os{font-family:'Oswald','Barlow Condensed',sans-serif;font-weight:700}
 .ol{text-shadow:-3px -3px 0 #1d0804,3px -3px 0 #1d0804,-3px 3px 0 #1d0804,3px 3px 0 #1d0804,0 -4px 0 #1d0804,0 4px 0 #1d0804,-4px 0 0 #1d0804,4px 0 0 #1d0804,0 6px 6px rgba(0,0,0,.5)}
 .card{display:flex;flex-direction:column;border:3px solid #f0a35c;box-shadow:0 0 0 2px #3a1208,0 8px 18px rgba(0,0,0,.45);background:rgba(16,5,4,.86)}
-.hd{position:relative;display:flex;align-items:center;gap:20px;height:78px;padding-right:16px;border-bottom:3px solid #f0a35c;background:linear-gradient(90deg,rgba(44,14,6,.92) 0%,rgba(44,14,6,.72) 45%,rgba(44,14,6,.1) 85%),radial-gradient(300px 90px at 88% 30%,rgba(255,214,160,.55),transparent),linear-gradient(#d68c5c,#b9683c)}
+.hd{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;height:78px;padding-right:16px;border-bottom:3px solid #f0a35c;background:linear-gradient(90deg,rgba(44,14,6,.92) 0%,rgba(44,14,6,.72) 45%,rgba(44,14,6,.1) 85%),radial-gradient(300px 90px at 88% 30%,rgba(255,214,160,.55),transparent),linear-gradient(#d68c5c,#b9683c)}
 .bg{position:relative;align-self:stretch;width:88px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,86% 100%,0 100%);flex-shrink:0}
 .bg:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 50%,rgba(0,0,0,.22))}
 .bg>*{position:relative;margin-right:8px}
-.tt{font-size:41px;line-height:1;color:#fff;white-space:nowrap;flex-grow:1}
+.tt{position:relative;font-size:41px;line-height:1;color:#fff;white-space:nowrap;flex-grow:1}
 .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
 .pl{display:flex;align-items:center;gap:13px}
 .k{width:68px;height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:37px;font-weight:800;line-height:1;flex-shrink:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.25)}
@@ -127,11 +161,11 @@ background:radial-gradient(900px 620px at 85% 4%,rgba(190,28,20,.55),transparent
 .g-panel{background:radial-gradient(500px 300px at 8% 18%,rgba(150,125,110,.22),transparent 70%),radial-gradient(600px 400px at 95% 70%,rgba(150,125,110,.2),transparent 70%),linear-gradient(#ddd6cf,#d3cbc4);border:4px solid #a89c92;box-shadow:0 0 0 3px #1a0f0c,0 14px 30px rgba(0,0,0,.6)}
 .g-bar{height:98px;display:flex;align-items:center;justify-content:center;background:radial-gradient(420px 110px at 100% 60%,rgba(190,110,70,.5),transparent 75%),linear-gradient(#37312f,#231e1d);border-bottom:4px solid #171211}
 .g-card{background:linear-gradient(#e6e0da,#ddd6d0);box-shadow:0 5px 7px rgba(60,40,30,.38)}
-.g-head{display:flex;align-items:stretch;height:90px;background:linear-gradient(90deg,#f3ead9,#f6efe4)}
+.g-head{position:relative;overflow:hidden;display:flex;align-items:stretch;height:90px;background:linear-gradient(90deg,#f3ead9,#f6efe4)}
 .g-tag{position:relative;width:236px;display:flex;align-items:center;gap:12px;padding-left:20px;box-sizing:border-box;background:repeating-linear-gradient(115deg,rgba(255,255,255,.13) 0 14px,transparent 14px 34px),linear-gradient(#f9b044,#ee9a2a);clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);flex-shrink:0}
 .g-let{font-size:80px;line-height:1;color:#ffd94a;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 -3px 0 #fff,0 3px 0 #fff,-4px 4px 0 #7a4312,4px 4px 0 #7a4312,0 6px 0 #7a4312,4px 0 0 #7a4312,-4px 0 0 #7a4312}
 .g-sq{font-size:42px;font-weight:800;color:#5a2a12}
-.g-ttl{display:flex;align-items:center;padding-left:16px;font-size:42px;font-weight:800;color:#3d2115;white-space:nowrap}
+.g-ttl{position:relative;display:flex;align-items:center;padding-left:16px;font-size:42px;font-weight:800;color:#3d2115;white-space:nowrap}
 .s-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:16px 14px 0}
 .s-c{display:flex;flex-direction:column;border:3px solid #2a2326;box-shadow:0 4px 5px rgba(40,25,18,.4);min-height:232px}
 .s-c>div{padding:8px 9px 10px 11px}.s-g{flex:1}
@@ -154,7 +188,7 @@ background:radial-gradient(900px 620px at 85% 4%,rgba(190,28,20,.55),transparent
 def page(title, time, inner):
     when = f'<div class="ol" style="text-align:center;font-size:42px;font-weight:700;line-height:1.1;color:#fff">{time}</div>' if time else ""
     return f'''<div id="root">
-{SKY}
+{sky(330 if time else 290, FLAG, TOWER)}
 {embers()}
 <div style="position:relative;padding:44px 30px 38px;display:flex;flex-direction:column;gap:20px">
 {ribbon(title)}
@@ -166,7 +200,7 @@ def page(title, time, inner):
 
 
 def hd(c, badge, t, right=""):
-    return f'<div class="hd"><div class="bg" style="background:{c};color:{fg(c)}">{badge}</div><div class="tt os ol">{t}</div>{right}</div>'
+    return f'<div class="hd">{header_art(t)}<div class="bg" style="background:{c};color:{fg(c)}">{badge}</div><div class="tt os ol">{t}</div>{right}</div>'
 
 
 def chip(c, k):
@@ -217,20 +251,21 @@ def li(t):
 
 
 def how_we_win():
-    def phase(n, i, t, when, items):
+    def phase(n, t, when, items):
         num = f'<span class="os ol" style="font-size:52px;line-height:1;color:#fff">{n}</span>'
-        right = (f'<div class="ol" style="font-size:31px;font-weight:700;white-space:nowrap;color:#fff">{when}</div>' if when else "") + f'<span style="color:{INK}">{svg(i, 46)}</span>'
+        # the gap keeps the time clear of the painting
+        right = f'<div class="ol" style="position:relative;font-size:31px;font-weight:700;white-space:nowrap;color:#fff">{when}</div><span style="width:{92 if t == "START" else 62}px;flex-shrink:0"></span>' if when else ""
         return f'<section class="card">{hd("#f08a1c", num, t, right)}<div class="bd" style="gap:6px">{"".join(map(li, items))}</div></section>'
 
     phases = [
-        ("clock", "START", "0–7/8 min", ["Control Hives and Hospitals", "A3 goes to Enemy Hive", "B3 goes to Our Hive", "Don’t wait at closed bases"]),
-        ("shield", "BASES OPEN", "7–8 min", ["Capture right away", "A3 goes to Left Base", "B3 goes to Bottom Base", "<b>Never let them fall</b>"]),
-        ("skull", "BOSS SPAWNS", "", ["5 min: Boss #1, optional", "<b>15 min: Boss #2, CRITICAL</b><br>+50% points/sec for 5 min", "25 min: Boss #3, optional"]),
-        ("loop", "POST-BOSS RESET", "", ["Re-secure Hives, Hospitals and Military Bases", "Get into position early", "Use the Boss #2 buff"]),
-        ("people", "CORE PREP", "", ["Core Team groups up", "Clear enemy pressure", "Plan the transport route", "Skip unneeded fights"]),
-        ("swords", "CORE FIGHT", "", ["Stay grouped, don’t split", "Focus enemy tanks", "Destroy enemy HQs", "Protect the Core"]),
-        ("truck", "CORE TRANSPORT", "", ["Stack on the carrier", "Follow the same route", "Hide and protect the carrier", "Carrier: Tank Power ≥ 6M"]),
-        ("flag", "FINAL SPRINT", "", ["Hold Military Bases", "Control Hospitals", "Keep pressure on enemy HQs", "Prevent a comeback"]),
+        ("START", "0–7/8 min", ["Control Hives and Hospitals", "A3 goes to Enemy Hive", "B3 goes to Our Hive", "Don’t wait at closed bases"]),
+        ("BASES OPEN", "7–8 min", ["Capture right away", "A3 goes to Left Base", "B3 goes to Bottom Base", "<b>Never let them fall</b>"]),
+        ("BOSS SPAWNS", "", ["5 min: Boss #1, optional", "<b>15 min: Boss #2, CRITICAL</b><br>+50% points/sec for 5 min", "25 min: Boss #3, optional"]),
+        ("POST-BOSS RESET", "", ["Re-secure Hives, Hospitals and Military Bases", "Get into position early", "Use the Boss #2 buff"]),
+        ("CORE PREP", "", ["Core Team groups up", "Clear enemy pressure", "Plan the transport route", "Skip unneeded fights"]),
+        ("CORE FIGHT", "", ["Stay grouped, don’t split", "Focus enemy tanks", "Destroy enemy HQs", "Protect the Core"]),
+        ("CORE TRANSPORT", "", ["Stack on the carrier", "Follow the same route", "Hide and protect the carrier", "Carrier: Tank Power ≥ 6M"]),
+        ("FINAL SPRINT", "", ["Hold Military Bases", "Control Hospitals", "Keep pressure on enemy HQs", "Prevent a comeback"]),
     ]
     order = [("#f2bd2a", "Military Bases", "Hold at all costs"), ("#c9ced8", "Boss #2", "+50% points/sec"), ("#d98a4e", "Core + Transport", "Get it home"), ("#7fb4ea", "Hospitals", "And territory"), ("#b79be6", "Boss #1 and #3", "Only if it’s safe")]
     medals = "".join(f'<div style="display:flex;align-items:center;gap:16px"><div class="os" style="width:64px;height:64px;border-radius:32px;background:{c};color:{INK};display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.25)">{i}</div><div><div style="font-size:41px;font-weight:800;line-height:1;color:#fff">{t}</div><div style="font-size:33px;font-weight:600;line-height:1.05;color:#dccdbf">{s}</div></div></div>' for i, (c, t, s) in enumerate(order, 1))
@@ -269,8 +304,8 @@ def squad_setup():
          [("When bases open:","B3 moves to Bottom Military Base."),("When core drops:","B1, B2 go to core. B3 stays at the base.")]),
      "C":("Enemy Hive + Boss",[(Y,"Enemy Hive","Defend")]*2+boss,[("When core drops:","C1, C2, C3 go to core.")]),
      "D":("Our Hive + Boss",[(GT,"Our Hive","Defend")]*2+boss,[("When core drops:","D1, D2, D3 go to core.")])}
-    cards="".join(f'<div class="g-card"><div class="g-head"><div class="g-tag"><span class="os g-let">{q}</span><span class="g-sq">Squad</span></div><div class="g-ttl">{t}</div></div><div class="s-row">{"".join(cell(q,i,*c) for i,c in enumerate(cs))}</div><div class="s-n">{"".join(f"<div><b>{a}</b> {b}</div>" for a,b in ns)}</div></div>' for q,(t,cs,ns) in SQ.items())
-    return f'''<div id="root">{SKY}{embers()}
+    cards="".join(f'<div class="g-card"><div class="g-head">{header_art(t)}<div class="g-tag"><span class="os g-let">{q}</span><span class="g-sq">Squad</span></div><div class="g-ttl">{t}</div></div><div class="s-row">{"".join(cell(q,i,*c) for i,c in enumerate(cs))}</div><div class="s-n">{"".join(f"<div><b>{a}</b> {b}</div>" for a,b in ns)}</div></div>' for q,(t,cs,ns) in SQ.items())
+    return f'''<div id="root">{sky(230, TOWER)}{embers()}
 <div style="position:relative;padding:40px 30px;display:flex;flex-direction:column;gap:22px">
 <div style="padding-left:6px"><h1 class="os ol" style="margin:0;font-size:80px;line-height:1.1;color:#ffe08a">Canyon Clash</h1>
 <div class="ol" style="font-size:38px;font-weight:700;line-height:1.2;color:#fff">Same layout as the in-game Squad screen. # is power rank.</div></div>
@@ -294,7 +329,7 @@ def player_guide():
 
     def loc(c, icon, t, rows):
         fg_ = INK if c == Y else "#fff"
-        return f'<div class="g-card"><div class="g-head" style="height:84px"><div class="p-tag" style="background:{c};color:{fg_}">{svg(icon, 50)}</div><div class="g-ttl" style="font-size:46px">{t}</div></div>{"".join(row(c, *x) for x in rows)}</div>'
+        return f'<div class="g-card"><div class="g-head" style="height:84px">{header_art(t)}<div class="p-tag" style="background:{c};color:{fg_}">{svg(icon, 50)}</div><div class="g-ttl" style="font-size:46px">{t}</div></div>{"".join(row(c, *x) for x in rows)}</div>'
 
     cards = "".join([
         loc(R, "shield", "Left Military Base", [(["A1", "A2"], "Defend", "Protect the base until core drops.", 1), (["A3"], "Capture and hold", "Start at Enemy Hive.<br>Move here when bases open. Stay during core.", 0)]),
@@ -303,7 +338,7 @@ def player_guide():
         loc(GT, "hex", "Our Hive", [(["D1", "D2"], "Defend", "Protect the hive until core drops.", 1), (["B4", "B5"], "Static", "Hold the hive. Stay here.", 0)]),
         loc(P, "skull", "Boss Area", [(["C3", "D3"], "Attack/Rotate", "Hit the boss, then help where needed.", 1), (["C4", "C5", "D4", "D5"], "Static", "Hold the boss area. Stay here.", 0)]),
     ])
-    return f'''<div id="root">{SKY}{embers()}
+    return f'''<div id="root">{sky(230, TOWER)}{embers()}
 <div style="position:relative;padding:40px 30px;display:flex;flex-direction:column;gap:22px">
 <div style="padding-left:6px"><h1 class="os ol" style="margin:0;font-size:80px;line-height:1.1;color:#ffe08a">Canyon Clash</h1>
 <div class="ol" style="font-size:38px;font-weight:700;line-height:1.2;color:#fff">Your slot is next to your name in the mail, like [A1].</div></div>
