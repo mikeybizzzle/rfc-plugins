@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "canyon-clash",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Turns Canyon Clash squad screenshots into each team's mail and images. Also shows leaders how to fill the squads.",
   "author": {
     "name": "RfC"

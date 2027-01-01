@@ -89,7 +89,7 @@ def scene(n):
 
 def art(n, w, y, right=0, fade=45):
     """A painted scene at the right of a header. w: width, y: which part shows (% from the top), fade: how far in it is solid (%).
-    The scenes are small paintings, so keep w under about 330 or they look soft."""
+    The scenes are 900px wide and drawn at 2x, so keep w at 450 or less or they look soft."""
     return f'<div style="position:absolute;top:0;bottom:0;right:{right}px;width:{w}px;background:url({scene(n)}) 50% {y}%/{w}px auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 {fade}%)"></div>'
 
 
