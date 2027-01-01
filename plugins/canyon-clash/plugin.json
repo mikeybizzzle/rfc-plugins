@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "canyon-clash",
+  "version": "1.2.0",
+  "description": "Turns Canyon Clash squad screenshots into each team's mail and images. Also shows leaders how to fill the squads.",
+  "author": {
+    "name": "RfC"
+  },
+  "homepage": "https://github.com/mikeybizzzle/rfc-plugins",
+  "repository": "https://github.com/mikeybizzzle/rfc-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Canyon Clash",
+        "shortDescription": "RfC squad plans and mail",
+        "longDescription": "Share Last Z squad screenshots for Team 1, Team 2 or both. Get strategy mail, player assignments and a shared How We Win graphic. Ask for the setup guide to fill squads by power.",
+        "developerName": "RfC",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Show me how to set up Canyon Clash squads.",
+          "Make the Canyon Clash mail and images from my squad screenshots.",
+          "What does each slot do in Canyon Clash?"
+        ],
+        "logo": "./skills/canyon-clash-weekly/assets/scenes/tower.webp",
+        "composerIcon": "./skills/canyon-clash-weekly/assets/scenes/tower.webp"
+      }
+    }
+  }
+}

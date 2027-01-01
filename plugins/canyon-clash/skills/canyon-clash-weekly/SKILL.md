@@ -82,7 +82,7 @@ Run it from this skill's folder:
 python3 scripts/make.py /path/to/teams.json /path/to/output
 ```
 
-It needs Python with Playwright and Chromium. If Playwright is missing, run `pip install playwright --break-system-packages`. The script falls back to an installed Chrome.
+Use Python 3 with Playwright and Chromium. The script can also use a working Chrome or Chromium on PATH. If needed, create a virtual environment outside the plugin folder, then use its Python for `python -m pip install playwright`, `python -m playwright install chromium` and the script. Keep inputs and outputs outside the plugin cache so updates preserve them.
 
 It writes `team-N-mail.txt`, `canyon-clash-team-N-assignments.png` and `canyon-clash-how-we-win.png`, and prints a warning for open slots, a player listed twice, or a missing time.
 
