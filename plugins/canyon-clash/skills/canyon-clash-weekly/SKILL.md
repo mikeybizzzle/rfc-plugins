@@ -13,11 +13,13 @@ description: Turns Last Z Canyon Clash squad screenshots (Team 1, Team 2 or both
 >
 > 1. Help setting up formations
 > 2. Team 1 and Team 2 plans
+>
+> New here? Read the leader guide: https://rfc-hero-creator.vercel.app/canyon-clash
 
-If a tool for tappable choices is available, ask with it instead, using the same two options. Add no other options or explanation.
+If a tool for tappable choices is available, ask with it instead, using the same two options. Put the guide in the question itself: "Canyon Clash: what do you need? Leader guide: https://rfc-hero-creator.vercel.app/canyon-clash". Links there may not open when tapped, so also put the guide line at the end of your next reply, once. Add no other options or explanation.
 
 - If they pick 1: go straight to the setup guide in the next section.
-- If they pick 2: reply with only this, leaving out anything already in the chat. Then follow the numbered steps once it arrives.
+- If they pick 2: reply with only this (plus the guide line if the choices were tappable), leaving out anything already in the chat. Then follow the numbered steps once it arrives.
 
 > Send me:
 >

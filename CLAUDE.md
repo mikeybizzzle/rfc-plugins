@@ -5,6 +5,7 @@ A plugin marketplace for Claude and ChatGPT. Alliance leaders add this repo in C
 - Skill: `plugins/canyon-clash/skills/canyon-clash-weekly`
 - Instructions: `SKILL.md`. Player names: `references/names.md`. Mail, image text and design: `scripts/make.py`. Painted header scenes: `assets/scenes/`, placed by `HEADER_ART` in `make.py`, which looks them up by header title.
 - Claude reads `.claude-plugin/marketplace.json` and `plugins/canyon-clash/.claude-plugin/plugin.json`. ChatGPT and Codex read `.agents/plugins/marketplace.json` and `plugins/canyon-clash/.codex-plugin/plugin.json`. Both use the same skill folder, so never make a second copy of the skill.
+- Leader guide page: https://rfc-hero-creator.vercel.app/canyon-clash. The opening menu in `SKILL.md` and the README link to it. If the page moves, update both.
 
 ## Every change
 

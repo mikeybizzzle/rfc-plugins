@@ -2,6 +2,8 @@
 
 One plugin for RfC leaders: **canyon-clash**. Send it screenshots of your Canyon Clash squads and it makes the mail and images for each team.
 
+New here? Start with the [leader guide](https://rfc-hero-creator.vercel.app/canyon-clash).
+
 ## Install it in Claude (once, on a computer)
 
 1. Sign in at [claude.ai](https://claude.ai). In Settings, then Capabilities, turn on "Code execution and file creation." Some accounts call it "Create and edit files."
