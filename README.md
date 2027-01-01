@@ -1,0 +1,20 @@
+# RfC plugins for Claude
+
+One plugin for RfC leaders: **canyon-clash**. Send it screenshots of your Canyon Clash squads and it makes the mail and images for each team.
+
+## Install it (once, on a computer)
+
+1. Sign in at [claude.ai](https://claude.ai). In Settings, then Capabilities, turn on "Code execution and file creation." Some accounts call it "Create and edit files."
+2. Go to [claude.ai/plugins](https://claude.ai/plugins). Select **Add**, then **Add marketplace**.
+3. Paste `https://github.com/mikeybizzzle/rfc-plugins` and add it.
+4. Open the menu next to rfc-plugins and make sure **Sync automatically** is on. This is how you get updates.
+5. Find **canyon-clash** in the list and add it.
+6. If you installed the old `canyon-clash-weekly.skill` file, delete that one so you don't have two.
+
+After that it works in the Claude app on your phone too. Start a new chat, type `/canyon` and pick canyon-clash-weekly.
+
+To get a change right away, open the same menu and select **Check for updates**.
+
+## Update it
+
+Ask Claude to make the change in this repo, or edit the files under `plugins/canyon-clash/skills/canyon-clash-weekly`. Raise the version number in `plugins/canyon-clash/.claude-plugin/plugin.json` every time. Changes go out from the `main` branch.

@@ -1,0 +1,12 @@
+{
+  "name": "rfc-plugins",
+  "owner": { "name": "RfC" },
+  "description": "Claude plugins for RfC alliance leaders in Last Z: Survival Shooter.",
+  "plugins": [
+    {
+      "name": "canyon-clash",
+      "source": "./plugins/canyon-clash",
+      "description": "Turns Canyon Clash squad screenshots into each team's mail and images."
+    }
+  ]
+}
