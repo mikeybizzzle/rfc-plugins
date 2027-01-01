@@ -1,6 +1,6 @@
 {
   "name": "canyon-clash",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Turns Canyon Clash squad screenshots into each team's mail and images. Also shows leaders how to fill the squads.",
   "author": { "name": "RfC" },
   "skills": "./skills/"
