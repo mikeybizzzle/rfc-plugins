@@ -1,0 +1,12 @@
+{
+  "name": "rfc-plugins",
+  "interface": { "displayName": "RfC plugins" },
+  "plugins": [
+    {
+      "name": "canyon-clash",
+      "source": { "source": "local", "path": "./plugins/canyon-clash" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
